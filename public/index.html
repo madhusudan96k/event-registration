@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nexus Tech Summit 2027 – Register</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main">
+  <a class="logo" href="#top"><i></i>Nexus Summit</a>
+  <ul><li><a href="#schedule">Schedule</a></li><li><a href="#register">Register</a></li><li><a href="#status">My status</a></li><li><a href="#admin">Admin</a></li></ul>
+  <button class="icon" id="theme" aria-label="Toggle dark mode">◐</button>
+</nav>
+
+<header class="hero" id="top">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <span class="pill">Pune · 20–21 February 2027</span>
+  <h1>Build what’s <span>next</span>, together.</h1>
+  <p class="lead">Two days of talks, workshops and hallway conversations with 500 developers, designers and founders. Pick your sessions, grab a ticket, track your status.</p>
+  <div class="cta"><a class="btn" href="#register">Get your ticket</a><a class="btn ghost" href="#schedule">See the schedule</a></div>
+  <div class="count" role="timer" aria-label="Countdown to event"><div><b id="cd">0</b><small>days</small></div><div><b id="ch">0</b><small>hours</small></div><div><b id="cm">0</b><small>mins</small></div><div><b id="cs">0</b><small>secs</small></div></div>
+</header>
+
+<main id="main">
+<section class="stats reveal" aria-label="Live numbers">
+  <div class="card"><b id="sReg">0</b><br>registered</div>
+  <div class="card"><b id="sConf">0</b><br>confirmed</div>
+  <div class="card"><b id="sSeats">0</b><br>seats left</div>
+  <div class="card"><b id="sSess">0</b><br>sessions</div>
+</section>
+
+<section id="schedule" class="reveal">
+  <div class="h"><h2>Two days, four tracks</h2><p>Filter by track and tap the heart to save sessions to your plan.</p></div>
+  <div class="tabs" id="days" role="group" aria-label="Day"></div>
+  <div class="chips" id="tracks" role="group" aria-label="Track"></div>
+  <div id="list" aria-live="polite"></div>
+</section>
+
+<section id="register" class="reveal">
+  <div class="split">
+    <div class="card">
+      <h2 style="font-size:1.9rem;margin-bottom:6px">Reserve your seat</h2>
+      <p style="color:var(--muted);margin:0 0 18px">Takes under a minute. You’ll get a ticket ID instantly.</p>
+      <form id="regForm" novalidate>
+        <div><label for="name">Full name</label><input id="name" autocomplete="name" aria-describedby="e-name"><span class="err" id="e-name" role="alert"></span></div>
+        <div class="row">
+          <div><label for="email">Email</label><input id="email" type="email" autocomplete="email" aria-describedby="e-email"><span class="err" id="e-email" role="alert"></span></div>
+          <div><label for="phone">Mobile (10 digits)</label><input id="phone" inputmode="numeric" autocomplete="tel" aria-describedby="e-phone"><span class="err" id="e-phone" role="alert"></span></div>
+        </div>
+        <div><label for="ticket">Ticket type</label><select id="ticket"><option>Student – ₹499</option><option selected>General – ₹1,499</option><option>VIP – ₹3,999</option></select></div>
+        <div><label class="chk" for="agree"><input type="checkbox" id="agree" aria-describedby="e-agree"> I agree to share my details with the organisers for event communication.</label><span class="err" id="e-agree" role="alert"></span></div>
+        <button class="btn" type="submit">Register now</button>
+        <div id="regOut" aria-live="polite"></div>
+      </form>
+    </div>
+    <div class="card" id="status">
+      <h2 style="font-size:1.9rem;margin-bottom:6px">Check your status</h2>
+      <p style="color:var(--muted);margin:0 0 18px">Enter your ticket ID or email.</p>
+      <form id="statForm" novalidate>
+        <div><label for="q">Ticket ID or email</label><input id="q" placeholder="NX-1001"></div>
+        <button class="btn ghost" type="submit">Look up</button>
+      </form>
+      <div id="statOut" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section id="admin" class="reveal">
+  <div class="h"><h2>Organiser desk</h2><p>Sign in with the organiser password to manage attendees and schedule content.</p></div>
+  <div class="card" id="gate">
+    <form id="pinForm" style="max-width:320px"><div><label for="pin">Password</label><input id="pin" type="password" autocomplete="current-password"></div><button class="btn" type="submit">Sign in</button><span class="err" id="e-pin" role="alert"></span></form>
+  </div>
+  <div id="adminBody" hidden>
+    <p><button class="btn ghost" id="out" type="button">Sign out</button></p>
+    <div class="card" style="margin-bottom:20px"><h3 style="margin-bottom:12px">Add a session</h3>
+      <form id="sessForm" class="row" novalidate>
+        <div><label for="sTitle">Title</label><input id="sTitle"></div>
+        <div><label for="sSpeaker">Speaker</label><input id="sSpeaker"></div>
+        <div><label for="sTime">Start time</label><input id="sTime" type="time"></div>
+        <div><label for="sDay">Day</label><select id="sDay"><option value="1">Day 1</option><option value="2">Day 2</option></select></div>
+        <div><label for="sTrack">Track</label><select id="sTrack"><option>Web</option><option>AI</option><option>Design</option><option>Cloud</option></select></div>
+        <div style="align-self:end"><button class="btn" type="submit">Publish session</button></div>
+      </form><span class="err" id="e-sess" role="alert"></span>
+    </div>
+    <div class="card tw"><h3 style="margin-bottom:12px">Attendees</h3>
+      <table><thead><tr><th>Ticket</th><th>Name</th><th>Email</th><th>Type</th><th>Status</th><th><span class="sr" style="position:absolute;left:-999px">Remove</span></th></tr></thead><tbody id="rows"></tbody></table>
+      <p id="empty" style="color:var(--muted)">No registrations yet. Submit the form above to see one here.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Nexus Tech Summit 2027 · Demo project built for the Arrowstack Web Development internship. Data is stored in MongoDB.</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
